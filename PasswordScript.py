@@ -1,4 +1,4 @@
-import hashlib, requests
+import hashlib, requests, getpass
 
 def is_pwned(password):
     sha1 = hashlib.sha1(password.encode()).hexdigest().upper()
@@ -6,7 +6,10 @@ def is_pwned(password):
     res = requests.get(f"https://api.pwnedpasswords.com/range/{prefix}")
     return suffix in (line.split(":")[0] for line in res.text.splitlines())
 
-Username = input("Enter your name (if you are comfortable sharing it) to ensure your passwords are secure: ")
+Username = input("Enter your name (if you are comfortable sharing it) to ensure your passwords are secure. \n if you are not, enter 'NO': ")
+if Username.lower() == 'no':
+   Username = ""
+
 
 
 def check_password_strength(password):
@@ -23,8 +26,9 @@ def check_password_strength(password):
      return "Your password is strong. Good job!"
 
 while True:
-   User_password = input("Enter the password you plan to use: ")
+   User_password = getpass.getpass("Enter the password you plan to use: ")
    result = check_password_strength(User_password)
+   User_password = None
    print(result)
    if result == "Your password is strong. Good job!":
       break
